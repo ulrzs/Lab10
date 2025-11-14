@@ -17,21 +17,35 @@ The function should return with the address of a dynamically
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-____ substring(___ original, int start, int end)
+char* substring(char* orig, int start, int end)
 {
   /*
    * Creates a new string from "orig" consisting of characters
    * between positions start and end. The caller is responsible
    * to release the memory behind the result of the function.
    */
+
+  int len=strlen(orig);
+  int len_substr=end-start;
+  char* substr=(char*)malloc(sizeof(char)*(len_substr+1));
+  int j=0;
+  for(int i=0;i<len;i++){
+    if(i>=start){
+      substr[j]=orig[i];
+      j++;
+    }
+    if(i==end)break;
+  }
+  substr[len_substr]='\0';
+  return substr;
 }
 
 int main()
 {
   char string[101] = "This is a text not containing anything rude or harsh"; // this is an array on the stack, mutable!
   char *substr = substring(string, 5, 10);
-  printf("%s", substr;
-  // Deallocate!!
+  printf("%s", substr);
+  free(substr);
 
   return 0;
 }

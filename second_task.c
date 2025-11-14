@@ -56,8 +56,20 @@ char *copystring(char const *str)
     return newstr;
 }
 
-___ stringcat(___, ____)
+char* stringcat(char* str_first, char* conc_second)
 {
+    int len_newword=strlen(str_first)+strlen(conc_second);
+    int len_str_first=strlen(str_first);
+    int len_conc_second=strlen(conc_second);
+    char* tmp=(char*)malloc(sizeof(char)*(len_newword+1));
+    for(int i=0;i<len_str_first;i++){
+        tmp[i]=str_first[i];
+    }
+    for(int i=0;i<len_conc_second;i++){
+        tmp[i+len_str_first]=conc_second[i];
+    }
+    tmp[len_newword]='\0';
+    return tmp;
 }
 
 int main()

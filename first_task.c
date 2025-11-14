@@ -37,15 +37,17 @@ just the pointer pointing to the array of letters is assigned to str.
 #include<stdlib.h>
 #include<string.h>
 
-_____ copystring(_____ input){
-//length? strlen()
-//allocate how many chars EXACTLY?
-//copy strcpy()
+char* copystring(char *str){
+  int len=strlen(str);
+  char* copy=(char*)malloc(sizeof(char)*(len+1));
+  strcpy(copy,str);
+  return copy;
 }
 int main(){
-char* s="Hello word";//as in lecture a pointer to an immutable object places in global memory
-char* dynamic_str=copystring(s); //create a dynamic version
-printf("%s",dynamic_str);
-//allocation need to be released!
+  char* s="Hello word";//as in lecture a pointer to an immutable object places in global memory
+  char* dynamic_str=copystring(s); //create a dynamic version
+  printf("%s",dynamic_str);
+
+  free(dynamic_str);
   return 0;
 }

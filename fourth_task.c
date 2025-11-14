@@ -19,8 +19,27 @@ Don't forget to release the memory at the end.
 #include <string.h>
 #include <stdlib.h>
 
-int main(){
+char* cut(char* orig, int start, int end){
+  int len=strlen(orig);
+  int len_cut=len-(end-start);
+  char* cut=(char*)malloc(sizeof(char)*(len_cut+1));
+  int j=0;
+  for(int i=0;i<len;i++){
+    if(i<start||i>=end){
+      cut[j]=orig[i];
+      j++;
+    }
+  }
 
+  cut[len_cut]='\0';
+  return cut;
+}
+
+int main(){
+  char string[101] = "0123456789"; // this is an array on the stack, mutable!
+  char *cut_str = cut(string, 2,4);
+  printf("%s", cut_str);
+  free(cut_str);
 
   return 0;
 }
